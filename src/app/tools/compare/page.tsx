@@ -80,11 +80,7 @@ export default function ComparePage() {
   }
 
   return (
-    <ToolPage
-      title={tool?.title ?? "String Compare"}
-      description={tool?.description}
-      contentClassName="max-w-6xl"
-    >
+    <ToolPage title={tool?.title ?? "String Compare"} description={tool?.description}>
       <div className="space-y-8">
         <ToolPanel
           title="Strings"
@@ -109,7 +105,7 @@ export default function ComparePage() {
             <Toggle checked={ignoreWhitespace} onChange={setIgnoreWhitespace} label="Ignore whitespace" />
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid min-w-0 gap-4 lg:grid-cols-2">
             <StringField
               id="compare-string-a"
               label="String A"
@@ -198,7 +194,7 @@ function StringField({
   onChange: (value: string) => void;
 }) {
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       <div className="flex items-center justify-between gap-3">
         <Label htmlFor={id}>{label}</Label>
         <span className="text-xs text-copy-muted">{formatDiffCount(value.length, "character")}</span>

@@ -52,42 +52,48 @@ export default function Base64Page() {
       <ToolPanel title="Encode / decode" description="UTF-8 safe text conversion.">
         <Toggle checked={urlSafe} onChange={setUrlSafe} label="URL-safe base64" />
 
-        <div className="space-y-2">
-          <Label htmlFor="base64-input">Input</Label>
-          <Textarea
-            id="base64-input"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Enter text or base64"
-            monospace
-            className="min-h-[140px]"
-          />
-        </div>
+        <div className="grid min-w-0 items-stretch gap-4 lg:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-4">
+            <div className="flex flex-1 flex-col gap-2">
+              <div className="flex h-8 items-center">
+                <Label htmlFor="base64-input">Input</Label>
+              </div>
+              <Textarea
+                id="base64-input"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Enter text or base64"
+                monospace
+                className="min-h-[220px] flex-1"
+              />
+            </div>
 
-        <div className="flex flex-wrap gap-3">
-          <Button onClick={handleEncode}>Encode</Button>
-          <Button variant="secondary" onClick={handleDecode}>
-            Decode
-          </Button>
-          <Button variant="ghost" icon={ArrowDownUp} onClick={handleSwap}>
-            Use output as input
-          </Button>
-        </div>
+            <div className="flex flex-wrap gap-3">
+              <Button onClick={handleEncode}>Encode</Button>
+              <Button variant="secondary" onClick={handleDecode}>
+                Decode
+              </Button>
+              <Button variant="ghost" icon={ArrowDownUp} onClick={handleSwap}>
+                Use output as input
+              </Button>
+            </div>
 
-        {error ? <ErrorBanner message={error} /> : null}
-
-        <div className="space-y-2">
-          <div className="flex items-center justify-between gap-3">
-            <Label>Output</Label>
-            <CopyButton value={output} />
+            {error ? <ErrorBanner message={error} /> : null}
           </div>
-          <Textarea
-            readOnly
-            monospace
-            value={output}
-            placeholder="Result appears here"
-            className="min-h-[140px]"
-          />
+
+          <div className="flex min-w-0 flex-col gap-2">
+            <div className="flex h-8 items-center justify-between gap-3">
+              <Label>Output</Label>
+              <CopyButton value={output} />
+            </div>
+            <Textarea
+              readOnly
+              monospace
+              value={output}
+              placeholder="Result appears here"
+              className="min-h-[220px] flex-1"
+            />
+          </div>
         </div>
       </ToolPanel>
     </ToolPage>

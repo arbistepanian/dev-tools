@@ -131,8 +131,8 @@ export default function MarkdownPage() {
 
         {error ? <ErrorBanner message={error} /> : null}
 
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-          <div className="flex min-h-[28rem] flex-col rounded-[var(--radius-card)] border border-border bg-surface-container shadow-card">
+        <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <div className="flex min-h-[28rem] min-w-0 flex-col rounded-[var(--radius-card)] border border-border bg-surface-container shadow-card">
             <div className="border-b border-border px-4 py-3">
               <p className="text-sm font-medium text-copy-default">{inputLabel}</p>
             </div>
@@ -168,7 +168,7 @@ export default function MarkdownPage() {
             />
           </div>
 
-          <div className="flex min-h-[28rem] flex-col rounded-[var(--radius-card)] border border-border bg-surface-container shadow-card">
+          <div className="flex min-h-[28rem] min-w-0 flex-col rounded-[var(--radius-card)] border border-border bg-surface-container shadow-card">
             <div className="flex items-end justify-between gap-3 border-b border-border px-2 pt-2">
               <div className="flex">
                 <TabButton active={outputTab === "preview"} onClick={() => setOutputTab("preview")}>

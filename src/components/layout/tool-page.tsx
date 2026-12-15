@@ -18,7 +18,7 @@ export function ToolPage({
   return (
     <div className="space-y-8">
       <Header title={title} description={description} />
-      <div className={cn("max-w-3xl", contentClassName)}>{children}</div>
+      <div className={cn("min-w-0", contentClassName)}>{children}</div>
     </div>
   );
 }

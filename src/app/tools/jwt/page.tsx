@@ -38,11 +38,7 @@ export default function JwtPage() {
   }, [debouncedToken]);
 
   return (
-    <ToolPage
-      title={tool?.title ?? "JWT Decoder"}
-      description={tool?.description}
-      contentClassName="max-w-none"
-    >
+    <ToolPage title={tool?.title ?? "JWT Decoder"} description={tool?.description}>
       <div className="space-y-6">
         <div className="rounded-[var(--radius-input)] border border-warning/30 bg-warning-subtle px-4 py-3 text-sm text-copy-default">
           Decode only — do not paste production credentials. Signature is not verified.
@@ -64,7 +60,7 @@ export default function JwtPage() {
         {result && "error" in result ? <ErrorBanner message={result.error} /> : null}
 
         {result && "data" in result ? (
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid min-w-0 gap-6 lg:grid-cols-2">
             <JwtSegmentCard title="Header" json={result.data.header.json} raw={result.data.header.raw} />
             <JwtSegmentCard
               title="Payload"
@@ -103,7 +99,7 @@ function JwtSegmentCard({ title, json, raw, showTimestamps = false }: JwtSegment
   const pretty = prettyPrintJson(json);
 
   return (
-    <div className="space-y-3 rounded-[var(--radius-input)] border border-border bg-surface-alternate p-4">
+    <div className="min-w-0 space-y-3 rounded-[var(--radius-input)] border border-border bg-surface-alternate p-4">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-sm font-semibold text-copy-default">{title}</h3>
         <CopyButton value={pretty} />

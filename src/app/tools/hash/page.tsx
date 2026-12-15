@@ -111,7 +111,7 @@ export default function HashPage() {
           </Button>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid max-w-3xl gap-4 md:grid-cols-2">
           <FormField label="Algorithm" htmlFor="hash-algorithm">
             <Select
               id="hash-algorithm"
@@ -165,6 +165,7 @@ export default function HashPage() {
             label="Secret key"
             htmlFor="hash-secret"
             helperText="Used as the HMAC key"
+            className="max-w-3xl"
           >
             <Input
               id="hash-secret"

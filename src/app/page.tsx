@@ -7,9 +7,8 @@ export default function HomePage() {
     <ToolPage
       title="Dev Tools"
       description="Local developer utilities for everyday coding tasks."
-      contentClassName="max-w-5xl"
     >
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {tools.map((tool) => (
           <ToolCard key={tool.slug} tool={tool} />
         ))}

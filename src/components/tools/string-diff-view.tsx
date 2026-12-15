@@ -48,7 +48,7 @@ function SplitDiff({ comparison }: { comparison: StringComparison }) {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid min-w-0 gap-4 lg:grid-cols-2">
       <DiffSurface
         label="String A with removals highlighted"
         title="String A"
@@ -91,7 +91,7 @@ function DiffSurface({
   onScroll?: (element: HTMLDivElement) => void;
 }) {
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       {title ? (
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-medium text-copy-default">{title}</p>

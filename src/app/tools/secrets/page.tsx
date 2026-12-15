@@ -41,7 +41,7 @@ export default function SecretsPage() {
         title="Generate random secret"
         description="Uses crypto.getRandomValues() in the browser."
       >
-        <div className="grid gap-4 md:grid-cols-2 md:items-start">
+        <div className="grid max-w-3xl gap-4 md:grid-cols-2 md:items-start">
           <FormField
             label="Length (bytes)"
             htmlFor="secret-length"
