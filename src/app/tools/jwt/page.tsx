@@ -38,7 +38,11 @@ export default function JwtPage() {
   }, [debouncedToken]);
 
   return (
-    <ToolPage title={tool?.title ?? "JWT Decoder"} description={tool?.description}>
+    <ToolPage
+      title={tool?.title ?? "JWT Decoder"}
+      description={tool?.description}
+      contentClassName="max-w-none"
+    >
       <div className="space-y-6">
         <div className="rounded-[var(--radius-input)] border border-warning/30 bg-warning-subtle px-4 py-3 text-sm text-copy-default">
           Decode only — do not paste production credentials. Signature is not verified.
